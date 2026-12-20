@@ -1,0 +1,624 @@
+<div class="studenthub-home">
+
+  <!-- HERO SECTION -->
+
+  <section class="hero-section">
+
+    <div class="container">
+
+      <div class="row align-items-center">
+
+        <div class="col-lg-7 text-center text-lg-start">
+
+          <h1 class="hero-title">
+            The Student Marketplace
+            <br>
+            Built For University Students
+          </h1>
+
+
+          <p class="hero-description">
+            Buy, sell and connect with students
+            in one simple platform.
+          </p>
+
+
+          <div class="hero-buttons">
+
+            <%= link_to "Explore Marketplace",
+                listings_path,
+                class:"student-btn me-3" %>
+
+
+            <%= link_to "Sell An Item",
+                new_listing_path,
+                class:"student-btn-outline" %>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="col-lg-5 mt-5 mt-lg-0">
+
+          <div class="hero-card">
+
+            <div class="floating-item">
+              📚
+            </div>
+
+            <div class="floating-item">
+              💻
+            </div>
+
+            <div class="floating-item">
+              📱
+            </div>
+
+
+            <h2>
+              Buy • Sell • Connect
+            </h2>
+
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+</div>
+<!-- WHY STUDENTHUB SECTION -->
+
+<section class="why-section">
+
+  <div class="container text-center">
+
+
+    <h2 class="section-title">
+      Why StudentHub?
+    </h2>
+
+
+    <p class="section-description">
+      A simple marketplace where university students
+      can buy, sell and connect with each other.
+    </p>
+
+
+
+    <div class="row g-4 mt-5">
+
+
+      <div class="col-md-4">
+
+        <div class="info-card">
+
+          <div class="info-icon">
+            🛒
+          </div>
+
+          <h4>
+            Easy Buying
+          </h4>
+
+          <p>
+            Find books, electronics, fashion and
+            student essentials easily.
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="col-md-4">
+
+        <div class="info-card">
+
+          <div class="info-icon">
+            🤝
+          </div>
+
+
+          <h4>
+            Student Connection
+          </h4>
+
+
+          <p>
+            Connect directly with other students
+            and communicate safely.
+          </p>
+
+
+        </div>
+
+      </div>
+
+
+
+
+      <div class="col-md-4">
+
+        <div class="info-card">
+
+          <div class="info-icon">
+            💰
+          </div>
+
+
+          <h4>
+            Affordable Deals
+          </h4>
+
+
+          <p>
+            Buy and sell items at student-friendly
+            prices.
+          </p>
+
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+<!-- CATEGORIES SECTION -->
+
+<section class="categories-section">
+
+  <div class="container">
+
+
+    <div class="text-center mb-5">
+
+      <h2 class="section-title">
+        Explore Categories
+      </h2>
+
+
+      <p class="section-description">
+        Find everything you need as a student.
+      </p>
+
+
+    </div>
+
+
+
+    <div class="row g-4">
+
+
+      <div class="col-lg-3 col-md-6">
+
+        <div class="category-card">
+
+
+          <div class="category-icon">
+            📚
+          </div>
+
+
+          <h4>
+            Books
+          </h4>
+
+
+          <p>
+            Textbooks, notes and learning materials.
+          </p>
+
+
+          <%= link_to "Browse",
+              category_path("books"),
+              class:"category-link" %>
+
+
+        </div>
+
+
+      </div>
+
+
+
+
+
+      <div class="col-lg-3 col-md-6">
+
+        <div class="category-card">
+
+
+          <div class="category-icon">
+            💻
+          </div>
+
+
+          <h4>
+            Electronics
+          </h4>
+
+
+          <p>
+            Laptops, phones and student gadgets.
+          </p>
+
+
+          <%= link_to "Browse",
+              category_path("electronics"),
+              class:"category-link" %>
+
+
+        </div>
+
+
+      </div>
+
+
+
+
+
+      <div class="col-lg-3 col-md-6">
+
+        <div class="category-card">
+
+
+          <div class="category-icon">
+            🛏️
+          </div>
+
+
+          <h4>
+            Hostel Items
+          </h4>
+
+
+          <p>
+            Furniture and room essentials.
+          </p>
+
+
+          <%= link_to "Browse",
+              category_path("hostel"),
+              class:"category-link" %>
+
+
+        </div>
+
+
+      </div>
+
+
+
+
+
+      <div class="col-lg-3 col-md-6">
+
+        <div class="category-card">
+
+
+          <div class="category-icon">
+            👕
+          </div>
+
+
+          <h4>
+            Fashion
+          </h4>
+
+
+          <p>
+            Clothes, shoes and accessories.
+          </p>
+
+
+          <%= link_to "Browse",
+              category_path("fashion"),
+              class:"category-link" %>
+
+
+        </div>
+
+
+      </div>
+
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+<!-- HOW IT WORKS SECTION -->
+
+<section class="how-section">
+
+  <div class="container">
+
+
+    <div class="text-center mb-5">
+
+      <h2 class="section-title">
+        How StudentHub Works
+      </h2>
+
+
+      <p class="section-description">
+        Buying and selling student items has never been easier.
+      </p>
+
+
+    </div>
+
+
+
+
+    <div class="row g-4">
+
+
+      <div class="col-lg-3 col-md-6">
+
+
+        <div class="step-card">
+
+
+          <div class="step-number">
+            01
+          </div>
+
+
+          <h4>
+            Create Account
+          </h4>
+
+
+          <p>
+            Sign up and join the student community.
+          </p>
+
+
+        </div>
+
+
+      </div>
+
+
+
+
+
+      <div class="col-lg-3 col-md-6">
+
+
+        <div class="step-card">
+
+
+          <div class="step-number">
+            02
+          </div>
+
+
+          <h4>
+            Browse Items
+          </h4>
+
+
+          <p>
+            Search for books, electronics, fashion and more.
+          </p>
+
+
+        </div>
+
+
+      </div>
+
+
+
+
+
+      <div class="col-lg-3 col-md-6">
+
+
+        <div class="step-card">
+
+
+          <div class="step-number">
+            03
+          </div>
+
+
+          <h4>
+            Connect
+          </h4>
+
+
+          <p>
+            Chat directly with sellers and buyers.
+          </p>
+
+
+        </div>
+
+
+      </div>
+
+
+
+
+
+      <div class="col-lg-3 col-md-6">
+
+
+        <div class="step-card">
+
+
+          <div class="step-number">
+            04
+          </div>
+
+
+          <h4>
+            Exchange
+          </h4>
+
+
+          <p>
+            Meet and complete your transaction safely.
+          </p>
+
+
+        </div>
+
+
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+<!-- FEATURED LISTINGS SECTION -->
+
+<section class="featured-section">
+
+  <div class="container">
+
+
+    <div class="text-center mb-5">
+
+      <h2 class="section-title">
+        Featured Listings
+      </h2>
+
+
+      <p class="section-description">
+        Discover items available from students.
+      </p>
+
+
+    </div>
+
+
+
+
+    <div class="row g-4">
+
+
+      <% @listings.each do |listing| %>
+
+
+        <div class="col-lg-4 col-md-6">
+
+
+          <div class="listing-card">
+
+
+            <% if listing.images.attached? %>
+
+              <%= image_tag listing.images.first,
+                  class:"listing-image" %>
+
+            <% else %>
+
+              <div class="no-image">
+                No Image
+              </div>
+
+            <% end %>
+
+
+
+            <div class="listing-content">
+
+
+              <h4>
+                <%= listing.title %>
+              </h4>
+
+
+              <p class="listing-price">
+                KSh <%= listing.price %>
+              </p>
+
+
+              <p>
+                <%= listing.category %>
+              </p>
+
+
+
+              <%= link_to "View Item",
+                  listing_path(listing),
+                  class:"category-link" %>
+
+
+            </div>
+
+
+          </div>
+
+
+        </div>
+
+
+      <% end %>
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+<!-- CTA SECTION -->
+
+<section class="cta-section">
+
+  <div class="container text-center">
+
+
+    <h2>
+      Ready to Join StudentHub?
+    </h2>
+
+
+    <p>
+      Start buying, selling and connecting
+      with students today.
+    </p>
+
+
+
+    <% unless user_signed_in? %>
+
+      <%= link_to "Create Account",
+          new_user_registration_path,
+          class:"student-btn mt-4" %>
+
+    <% end %>
+
+
+  </div>
+
+</section>

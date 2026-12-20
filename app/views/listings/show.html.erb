@@ -1,0 +1,99 @@
+<div class="container py-5">
+
+  <div class="row g-5">
+
+    <!-- Images -->
+
+    <div class="col-md-6">
+
+      <% if @listing.images.attached? %>
+
+        <div class="row g-3">
+
+          <% @listing.images.each do |image| %>
+
+            <div class="col-6">
+
+              <%= image_tag image,
+                  class:"img-fluid rounded-4 shadow",
+                  style:"height:250px; width:100%; object-fit:cover;" %>
+
+            </div>
+
+          <% end %>
+
+        </div>
+
+      <% else %>
+
+        <div class="bg-light rounded-4 d-flex align-items-center justify-content-center"
+             style="height:400px;">
+
+          📦 No image available
+
+        </div>
+
+      <% end %>
+
+    </div>
+
+
+
+    <!-- Details -->
+
+    <div class="col-md-6">
+
+
+      <h1 class="fw-bold">
+        <%= @listing.title %>
+      </h1>
+
+
+      <span class="badge bg-primary mb-3">
+        <%= @listing.category %>
+      </span>
+
+
+      <h2 class="text-success">
+        KSh <%= @listing.price %>
+      </h2>
+
+
+      <p class="mt-4">
+        <%= @listing.description %>
+      </p>
+
+
+      <hr>
+
+
+      <p>
+        📍 <strong>Location:</strong>
+        <%= @listing.location %>
+      </p>
+
+
+      <p>
+        👤 <strong>Seller:</strong>
+        <%= @listing.user.first_name %>
+      </p>
+
+
+      <hr>
+
+
+      <%= button_to "💬 Message Seller",
+    listing_conversations_path(@listing),
+    method: :post,
+    class:"btn btn-primary btn-lg rounded-pill px-5" %>
+      <%= button_to "❤️ Save Item",
+    listing_favorites_path(@listing),
+    method: :post,
+    class:"btn btn-outline-danger rounded-pill mt-3 px-5" %>
+
+
+    </div>
+
+  </div>
+
+</div>

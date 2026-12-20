@@ -1,0 +1,132 @@
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+
+      <!-- Chat Card -->
+
+      <div class="card shadow-lg border-0 rounded-5 overflow-hidden">
+
+
+        <!-- Header -->
+
+        <div class="p-4 text-white"
+             style="background: linear-gradient(135deg,#8e44ad,#c39bd3);">
+
+          <h3 class="mb-1 fw-bold">
+            💬 <%= @conversation.listing.title %>
+          </h3>
+
+          <small>
+            Chat with 
+            <%= @conversation.seller.first_name %>
+          </small>
+
+        </div>
+
+
+
+        <!-- Messages Area -->
+
+        <div class="p-4"
+             style="height:450px; overflow-y:auto; background:#faf7ff;">
+
+
+          <% @conversation.messages.each do |message| %>
+
+
+            <% if message.user == current_user %>
+
+
+              <!-- My message -->
+
+              <div class="d-flex justify-content-end mb-3">
+
+                <div class="p-3 rounded-4 text-white"
+                     style="background:#8e44ad; max-width:70%;">
+
+                  <%= message.content %>
+
+                  <div>
+                    <small>
+                      You
+                    </small>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+            <% else %>
+
+
+              <!-- Seller message -->
+
+              <div class="d-flex justify-content-start mb-3">
+
+                <div class="p-3 rounded-4 shadow-sm"
+                     style="background:white; max-width:70%;">
+
+                  <%= message.content %>
+
+                  <div>
+                    <small class="text-muted">
+                      <%= message.user.first_name %>
+                    </small>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+            <% end %>
+
+
+          <% end %>
+
+
+        </div>
+
+
+
+        <!-- Message Input -->
+
+
+        <div class="p-4 bg-white">
+
+
+          <%= form_with model: [@conversation, Message.new],
+              class:"d-flex gap-2" do |form| %>
+
+
+            <%= form.text_field :content,
+                placeholder:"Type your message...",
+                class:"form-control rounded-pill px-4" %>
+
+
+            <%= form.submit "Send",
+                class:"btn rounded-pill px-4 text-white",
+                style:"background:#8e44ad;" %>
+
+
+          <% end %>
+
+
+        </div>
+
+
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</div>
+
+

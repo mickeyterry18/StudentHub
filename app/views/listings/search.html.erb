@@ -1,0 +1,46 @@
+<div class="container mt-5">
+
+  <h1 class="text-purple">
+    Search Results
+  </h1>
+
+
+  <div class="row mt-4">
+
+    <% @listings.each do |listing| %>
+
+      <div class="col-md-4 mb-4">
+
+        <div class="card shadow-sm">
+
+          <% if listing.images.attached? %>
+            <%= image_tag listing.images.first,
+              class: "card-img-top" %>
+          <% end %>
+
+
+          <div class="card-body">
+
+            <h5>
+              <%= listing.title %>
+            </h5>
+
+            <p>
+              KSh <%= listing.price %>
+            </p>
+
+            <%= link_to "View",
+              listing_path(listing),
+              class: "btn btn-primary" %>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>

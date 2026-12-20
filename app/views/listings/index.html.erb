@@ -1,0 +1,196 @@
+<% content_for :title, "Marketplace" %>
+
+<div class="marketplace-page">
+
+<div class="container py-5">
+
+
+<div class="market-header text-center mb-5">
+
+<h1>
+StudentHub Marketplace 🛒
+</h1>
+
+<p>
+Find items from fellow students.
+</p>
+
+</div>
+
+
+
+<!-- SEARCH -->
+
+<div class="market-search mb-5">
+
+<%= form_with url:listings_path,
+              method: :get,
+              local:true do |form| %>
+
+
+<div class="search-box">
+
+
+<%= form.text_field :query,
+placeholder:"Search items...",
+class:"market-input" %>
+
+
+<%= form.submit "Search",
+class:"market-search-btn" %>
+
+
+</div>
+
+
+<% end %>
+
+</div>
+
+
+
+
+<!-- CATEGORY BUTTONS -->
+
+<div class="category-filter text-center mb-5">
+
+
+<%= link_to "All",
+listings_path,
+class:"filter-btn" %>
+
+
+<%= link_to "Books",
+listings_path(category:"Books"),
+class:"filter-btn" %>
+
+
+<%= link_to "Electronics",
+listings_path(category:"Electronics"),
+class:"filter-btn" %>
+
+
+<%= link_to "Hostel Items",
+listings_path(category:"Hostel Items"),
+class:"filter-btn" %>
+
+
+<%= link_to "Fashion",
+listings_path(category:"Fashion"),
+class:"filter-btn" %>
+
+
+</div>
+
+
+
+
+<div class="text-end mb-5">
+
+
+<%= link_to "＋ Sell An Item",
+new_listing_path,
+class:"student-btn" %>
+
+
+</div>
+
+
+
+
+<!-- LISTING CARDS -->
+
+
+<div class="row g-4">
+
+
+<% @listings.each do |listing| %>
+
+
+<div class="col-lg-4 col-md-6">
+
+
+<div class="market-card">
+
+
+
+<% if listing.images.attached? %>
+
+
+<%= image_tag listing.images.first,
+class:"market-image" %>
+
+
+<% else %>
+
+
+<div class="market-no-image">
+
+📦
+
+<br>
+
+No Image
+
+</div>
+
+
+<% end %>
+
+
+
+
+<div class="market-content">
+
+
+<h3>
+<%= listing.title %>
+</h3>
+
+
+<span class="market-category">
+<%= listing.category %>
+</span>
+
+
+
+<h4 class="market-price">
+KSh <%= listing.price %>
+</h4>
+
+
+
+<p>
+📍 <%= listing.location %>
+</p>
+
+
+<p>
+<%= truncate(listing.description, length:80) %>
+</p>
+
+
+
+<%= link_to "View Details",
+listing_path(listing),
+class:"market-view-btn" %>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<% end %>
+
+
+</div>
+
+
+</div>
+
+</div>

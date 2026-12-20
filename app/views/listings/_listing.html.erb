@@ -1,0 +1,38 @@
+<div class="card shadow-sm mb-4">
+<% if listing.images.attached? %>
+  <% listing.images.each do |image| %>
+    <%= image_tag image, class: "img-fluid rounded mb-2" %>
+  <% end %>
+<% end %>
+
+  <div class="card-body">
+
+    <h4 class="card-title text-purple">
+      <%= listing.title %>
+    </h4>
+
+    <h5 class="text-success">
+      KSh <%= listing.price %>
+    </h5>
+
+    <p class="card-text">
+      <%= listing.description %>
+    </p>
+
+    <div>
+      <span class="badge bg-purple">
+        <%= listing.category %>
+      </span>
+
+      <span class="badge bg-secondary">
+        <%= listing.location %>
+      </span>
+
+      <span class="badge bg-success">
+        <%= listing.status %>
+      </span>
+    </div>
+
+  </div>
+
+</div>
