@@ -21,7 +21,7 @@ Find items from fellow students.
 
 <!-- SEARCH -->
 
-<div class="market-search mb-5">
+<div class="market-search">
 
 <%= form_with url:listings_path,
               method: :get,
@@ -32,12 +32,12 @@ Find items from fellow students.
 
 
 <%= form.text_field :query,
-placeholder:"Search items...",
-class:"market-input" %>
+    placeholder:"Search books, phones, fashion...",
+    class:"market-input" %>
 
 
 <%= form.submit "Search",
-class:"market-search-btn" %>
+    class:"market-search-btn" %>
 
 
 </div>
@@ -52,32 +52,31 @@ class:"market-search-btn" %>
 
 <!-- CATEGORY BUTTONS -->
 
-<div class="category-filter text-center mb-5">
+<div class="category-filter">
+
+<%= link_to "✨ All",
+    listings_path,
+    class:"filter-btn" %>
 
 
-<%= link_to "All",
-listings_path,
-class:"filter-btn" %>
+<%= link_to "📚 Books",
+    listings_path(category:"Books"),
+    class:"filter-btn" %>
 
 
-<%= link_to "Books",
-listings_path(category:"Books"),
-class:"filter-btn" %>
+<%= link_to "💻 Electronics",
+    listings_path(category:"Electronics"),
+    class:"filter-btn" %>
 
 
-<%= link_to "Electronics",
-listings_path(category:"Electronics"),
-class:"filter-btn" %>
+<%= link_to "🛏 Hostel Items",
+    listings_path(category:"Hostel Items"),
+    class:"filter-btn" %>
 
 
-<%= link_to "Hostel Items",
-listings_path(category:"Hostel Items"),
-class:"filter-btn" %>
-
-
-<%= link_to "Fashion",
-listings_path(category:"Fashion"),
-class:"filter-btn" %>
+<%= link_to "👕 Fashion",
+    listings_path(category:"Fashion"),
+    class:"filter-btn" %>
 
 
 </div>
@@ -160,8 +159,15 @@ KSh <%= listing.price %>
 
 
 
+<div class="listing-info">
+
 <p>
 📍 <%= listing.location %>
+</p>
+
+
+<p>
+👤 <%= listing.user.first_name.presence || "Student Seller" %>
 </p>
 
 
@@ -169,13 +175,19 @@ KSh <%= listing.price %>
 <%= truncate(listing.description, length:80) %>
 </p>
 
+</div>
+
+
+
+<div class="listing-actions">
 
 
 <%= link_to "View Details",
-listing_path(listing),
-class:"market-view-btn" %>
+    listing_path(listing),
+    class:"market-view-btn" %>
 
 
+</div>
 </div>
 
 
